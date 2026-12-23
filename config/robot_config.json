@@ -1,0 +1,4 @@
+{
+  "send_wait_time": 500,
+  "supported_game_types": ["rpg"]
+}

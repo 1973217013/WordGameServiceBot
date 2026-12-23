@@ -1,0 +1,55 @@
+{
+  "enabled": true,
+  "timezone": "Asia/Shanghai",
+  "maintenance_window": {
+    "start": "05:00",
+    "end": "06:00"
+  },
+  "cleanup_time": "05:30",
+  "audit_retention_days": 30,
+  "binding_inactive_days": 30,
+  "group_warn_days": 23,
+  "group_delete_days": 30,
+  "export_residue_retention_hours": 24,
+  "export_wait_timeout_seconds": 300,
+  "activity_throttle_seconds": 600,
+  "auto_leave_uninitialized": true,
+  "cleanup_orphan_sidecars": true,
+  "protected_groups": [
+    123456789,
+    987654321
+  ],
+  "confirm_words": [
+    "确认",
+    "取消"
+  ],
+  "readonly_commands": [
+    "help",
+    "使用手册",
+    "ping",
+    "当前群",
+    "rd",
+    "r",
+    "w",
+    "ww",
+    "www",
+    "ra",
+    "查看角色卡",
+    "玩家列表",
+    "查看角色卡模板",
+    "查看状态表",
+    "查看状态表模板",
+    "查看物品",
+    "查看物品集",
+    "查看背包",
+    "查看战斗图",
+    "战斗图列表",
+    "距离",
+    "查看卡片",
+    "查看集合"
+  ],
+  "messages": {
+    "superuser_blocked": "🌙 维护时段（{start}-{end}）仅允许查询命令，写操作与导出暂不可用",
+    "inactive_warning": "⚠️ 本群已超过 {warn_days} 天未响应命令；若 {delete_days} 天内仍无命令，将删除数据并退群。"
+  }
+}

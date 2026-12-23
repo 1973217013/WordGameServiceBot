@@ -1,0 +1,36 @@
+# ============ 敏感 / 运行数据（严禁入库）============
+.env
+.env.*
+!.env.example
+data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.log
+
+# ============ 本地过程文件（不上传）============
+PROJECT_STATUS.md
+待办.md
+start_snowluma.bat
+测试/
+
+# ============ Python ============
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# ============ 编辑器 / 系统 ============
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
