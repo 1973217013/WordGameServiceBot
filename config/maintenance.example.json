@@ -15,10 +15,7 @@
   "activity_throttle_seconds": 600,
   "auto_leave_uninitialized": true,
   "cleanup_orphan_sidecars": true,
-  "protected_groups": [
-    123456789,
-    987654321
-  ],
+  "protected_groups": [],
   "confirm_words": [
     "确认",
     "取消"

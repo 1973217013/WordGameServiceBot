@@ -62,7 +62,9 @@ DEFAULTS = {
     "activity_throttle_seconds": 600,
     "auto_leave_uninitialized": True,
     "cleanup_orphan_sidecars": True,
-    "protected_groups": [123456789, 987654321],
+    # 保护群只在本地 config/maintenance.json 里配置，仓库内不写真实群号；
+    # 配置缺失时按"无保护群"运行，不会因为默认值写死而误伤别人的群。
+    "protected_groups": [],
     "confirm_words": list(DEFAULT_CONFIRM_WORDS),
     "readonly_commands": list(DEFAULT_READONLY_COMMANDS),
     "messages": dict(DEFAULT_MESSAGES),

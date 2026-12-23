@@ -103,6 +103,7 @@ cd QQWordGameServiceBot
 python -m venv .venv && .venv\Scripts\activate   # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
+cp config/maintenance.example.json config/maintenance.json   # 可选，不建则用内置默认值
 ```
 
 编辑 `.env`：`ONEBOT_ACCESS_TOKEN` 与协议端一致，`SUPERUSERS` 填你自己的 QQ 号（超管在所有群视同群主）。
@@ -250,7 +251,7 @@ python bot.py
 | `send_wait_time` | `500` | 全局发送间隔（毫秒） |
 | `supported_game_types` | `["rpg"]` | 允许初始化的文游类型 |
 
-`config/maintenance.json`
+`config/maintenance.json`（本地配置，`.gitignore` 已排除；仓库只提供 `maintenance.example.json`）
 
 | 键 | 默认 | 说明 |
 | :--- | :-: | :--- |
@@ -261,14 +262,17 @@ python bot.py
 | `group_warn_days` / `group_delete_days` | `23` / `30` | 未活跃警告与删库退群阈值 |
 | `export_residue_retention_hours` | `24` | 导出残留文件保留时长 |
 | `activity_throttle_seconds` | `600` | 群活跃时间写盘节流 |
-| `protected_groups` | 见文件 | **保护群白名单**：跳过未活跃警告、删库与退群 |
+| `protected_groups` | `[]` | **保护群白名单**：跳过未活跃警告、删库与退群；填自己的群号，默认空 |
 | `readonly_commands` | 见文件 | 维护窗内超管可用的只读白名单 |
+
+> `maintenance.json` 不进版本库——里面的保护群号属于部署方私有信息。仓库提供的是 `maintenance.example.json`（`protected_groups` 为空），复制一份改成自己的群号即可；文件缺失时代码会回落到内置默认值，机器人照常启动。
 
 </details>
 
 ## 说明
 
 - 仓库内**没有任何运行数据**：群库、日志、导出产物、私聊绑定、`.env` 密钥均已排除，只保留 `.env.example` 占位模板。
+- 含真实群号的 `config/maintenance.json` 同样不入库，仓库提供 `maintenance.example.json`；保护群清空时不会误删任何群，只是失去自动治理豁免。
 - 业务表只落 `md5(QQ)`，明文 QQ 仅出现在审计表与超管配置中。
 - 暂未附加开源许可证，二次分发或商用请先联系作者。
 

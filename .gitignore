@@ -15,6 +15,9 @@ PROJECT_STATUS.md
 start_snowluma.bat
 测试/
 
+# 本地运行配置：含真实保护群号，仓库只提供 maintenance.example.json
+config/maintenance.json
+
 # ============ Python ============
 __pycache__/
 *.py[cod]
