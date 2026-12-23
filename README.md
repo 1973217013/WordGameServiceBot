@@ -232,6 +232,17 @@ python bot.py
 <details>
 <summary><b>⚙️ 配置项（点开查看）</b></summary>
 
+`.env`（从 `.env.example` 复制）
+
+| 变量 | 默认 | 说明 |
+| :--- | :-: | :--- |
+| `DRIVER` | `~fastapi+~websockets` | NoneBot 驱动器组合 |
+| `HOST` / `PORT` | `127.0.0.1` / `8111` | 机器人 HTTP 服务监听地址 |
+| `LOG_LEVEL` | `SUCCESS` | 日志级别 |
+| `ONEBOT_WS_URLS` | `["ws://127.0.0.1:3001/"]` | 协议端正向 WebSocket 地址 |
+| `ONEBOT_ACCESS_TOKEN` | — | 与协议端一致的鉴权令牌 |
+| `SUPERUSERS` | `[]` | **超级管理员** QQ 列表：在所有群视同群主，可用全部管理命令，改动后需重启 |
+
 `config/robot_config.json`
 
 | 键 | 默认 | 说明 |
@@ -250,7 +261,7 @@ python bot.py
 | `group_warn_days` / `group_delete_days` | `23` / `30` | 未活跃警告与删库退群阈值 |
 | `export_residue_retention_hours` | `24` | 导出残留文件保留时长 |
 | `activity_throttle_seconds` | `600` | 群活跃时间写盘节流 |
-| `protected_groups` | 见文件 | 跳过警告、删库、退群 |
+| `protected_groups` | 见文件 | **保护群白名单**：跳过未活跃警告、删库与退群 |
 | `readonly_commands` | 见文件 | 维护窗内超管可用的只读白名单 |
 
 </details>
